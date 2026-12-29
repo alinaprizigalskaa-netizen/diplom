@@ -1,0 +1,10 @@
+SET pg_stat_statements.track_utility = off;
+SET ROLE qp_app;
+SELECT status FROM documents WHERE id = 42;
+SELECT count(*) FROM documents WHERE status = 2;
+SELECT sum(length(memo)) FROM documents;
+SELECT avg(id) FROM documents WHERE status = 1;
+SELECT max(id) FROM documents WHERE status = 3;
+SELECT status, count(*) FROM documents GROUP BY status;
+SELECT min(length(memo)) FROM documents WHERE status = 5;
+SELECT count(DISTINCT memo) FROM documents;

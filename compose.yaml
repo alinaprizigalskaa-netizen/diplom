@@ -1,0 +1,18 @@
+name: querypriority_lab
+services:
+  db:
+    image: postgres:${PG_MAJOR:-19}
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "compute_query_id=on"]
+    environment:
+      POSTGRES_DB: qp_lab
+      POSTGRES_PASSWORD: ${LAB_ADMIN:?run prepare.py}
+      LAB_READER: ${LAB_READER:?run prepare.py}
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - ./lab/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "qp_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

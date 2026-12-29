@@ -1,0 +1,7 @@
+.env
+artifacts/
+**/bin/
+**/obj/
+__pycache__/
+*.user
+.vs/
